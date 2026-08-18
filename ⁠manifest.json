@@ -1,0 +1,22 @@
+{
+  "name": "Hệ thống điều phối Soul Bridal",
+  "short_name": "Soul Bridal",
+  "description": "Ứng dụng quản lý váy cưới và điều phối mạng lưới chuyên gia làm đẹp",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdfbf7",
+  "theme_color": "#e6ccbe",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3575/3575859.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3575/3575859.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
