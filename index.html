@@ -19,14 +19,29 @@
       }
     }
   </script>
+  <style>
+    /* Hiệu ứng tia laser chạy lên xuống cho khung quét QR */
+    @keyframes scan-line {
+      0%, 100% { top: 0%; opacity: 0; }
+      10% { opacity: 1; }
+      50% { top: 98%; opacity: 1; }
+      90% { opacity: 1; }
+    }
+    .animate-scan {
+      animation: scan-line 2s ease-in-out infinite;
+    }
+  </style>
 </head>
-<body class="bg-cream text-dark antialiased min-h-screen">
+<body class="bg-cream text-dark antialiased min-h-screen pb-20">
+  
+  <!-- Header chung -->
   <header class="p-6 bg-white shadow-sm border-b border-nude/30 rounded-b-3xl">
     <h1 class="text-3xl font-bold text-nude">Soul Bridal</h1>
-    <p class="text-sm text-gray-500 mt-1">Hệ thống Quản lý & Điều phối Mạng lưới</p>
+    <p class="text-sm text-gray-500 mt-1" id="header-desc">Hệ thống Quản lý & Điều phối</p>
   </header>
 
-  <main class="p-6">
+  <!-- MÀN HÌNH 1: TỔNG QUAN (DASHBOARD) -->
+  <main id="view-dashboard" class="p-6 block">
     <div class="grid grid-cols-2 gap-4 mb-6">
       <div class="bg-white p-5 rounded-2xl shadow-sm border border-nude/20">
         <p class="text-sm text-gray-500">Đang thuê</p>
@@ -38,21 +53,132 @@
       </div>
     </div>
 
-    <div class="bg-nude/20 p-5 rounded-2xl border border-nude/50 mb-6">
-      <h2 class="font-bold text-lg mb-2">Quản lý nội bộ</h2>
-      <p class="text-sm text-gray-700">Dùng thanh điều hướng bên dưới để truy cập nhanh các chức năng nghiệp vụ của hệ thống.</p>
-    </div>
-
     <div class="grid grid-cols-2 gap-4">
-      <button class="p-5 bg-white rounded-2xl shadow-sm active:scale-95 transition-transform flex flex-col items-center justify-center gap-2">
-        <span class="text-2xl">📷</span>
-        <span class="font-semibold text-sm">Quét QR Váy</span>
+      <!-- Nút Quét QR đã được gắn lệnh mở Camera -->
+      <button onclick="openScanner()" class="p-5 bg-nude text-dark rounded-2xl shadow-md active:scale-95 transition-transform flex flex-col items-center justify-center gap-2">
+        <span class="text-3xl">📷</span>
+        <span class="font-bold text-sm">Quét QR</span>
       </button>
-      <button class="p-5 bg-white rounded-2xl shadow-sm active:scale-95 transition-transform flex flex-col items-center justify-center gap-2">
-        <span class="text-2xl">📅</span>
-        <span class="font-semibold text-sm">Xếp lịch Makeup</span>
+      <button class="p-5 bg-white rounded-2xl shadow-sm active:scale-95 transition-transform flex flex-col items-center justify-center gap-2 border border-nude/20">
+        <span class="text-3xl">📝</span>
+        <span class="font-semibold text-sm">Đặt lịch</span>
+      </button>
+      <button class="p-5 bg-white rounded-2xl shadow-sm active:scale-95 transition-transform flex flex-col items-center justify-center gap-2 border border-nude/20">
+        <span class="text-3xl">👗</span>
+        <span class="font-semibold text-sm">Soạn đồ</span>
+      </button>
+      <button class="p-5 bg-white rounded-2xl shadow-sm active:scale-95 transition-transform flex flex-col items-center justify-center gap-2 border border-nude/20">
+        <span class="text-3xl">💧</span>
+        <span class="font-semibold text-sm">Giặt/Sửa</span>
       </button>
     </div>
   </main>
+
+  <!-- MÀN HÌNH 2: QUẢN LÝ KHO ĐỒ (VÁY CƯỚI, ÁO DÀI, VEST) -->
+  <main id="view-inventory" class="p-6 hidden">
+    <div class="flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
+      <button class="px-5 py-2 bg-dark text-cream rounded-full text-sm font-bold whitespace-nowrap">Tất cả</button>
+      <button class="px-5 py-2 bg-white border border-nude/50 text-dark rounded-full text-sm font-semibold whitespace-nowrap">Váy cưới</button>
+      <button class="px-5 py-2 bg-white border border-nude/50 text-dark rounded-full text-sm font-semibold whitespace-nowrap">Áo dài</button>
+    </div>
+    <div class="flex flex-col gap-4">
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-nude/20 flex gap-4 items-center">
+        <div class="w-20 h-24 bg-nude/20 rounded-xl flex items-center justify-center text-3xl shrink-0">👗</div>
+        <div class="flex-1">
+          <h3 class="font-bold text-lg leading-tight mb-1">Váy Cưới Đuôi Cá</h3>
+          <p class="text-xs text-gray-500 mb-2">Mã: <span class="font-bold text-dark">VC001</span> • Size: M</p>
+          <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-lg">Sẵn sàng</span>
+        </div>
+      </div>
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-nude/20 flex gap-4 items-center">
+        <div class="w-20 h-24 bg-nude/20 rounded-xl flex items-center justify-center text-3xl shrink-0">👘</div>
+        <div class="flex-1">
+          <h3 class="font-bold text-lg leading-tight mb-1">Áo Dài Cặp Truyền Thống</h3>
+          <p class="text-xs text-gray-500 mb-2">Mã: <span class="font-bold text-dark">AD001</span> • Size: Free</p>
+          <span class="inline-block px-3 py-1 bg-orange-100 text-orange-700 text-xs font-bold rounded-lg">Đang thuê</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MÀN HÌNH 3: CAMERA QUÉT QR FULL MÀN HÌNH -->
+  <main id="view-scan" class="hidden fixed inset-0 z-50 bg-gray-900 flex-col">
+    <!-- Tiêu đề và nút đóng -->
+    <div class="p-6 flex justify-between items-center text-white z-10">
+      <h2 class="font-bold text-lg">Quét mã QR</h2>
+      <button onclick="closeScanner()" class="p-3 bg-white/20 rounded-full active:scale-95">
+        ✖
+      </button>
+    </div>
+    
+    <!-- Khung quét mô phỏng -->
+    <div class="flex-1 relative flex items-center justify-center">
+      <!-- Khung vuông focus -->
+      <div class="relative w-64 h-64 border-4 border-nude rounded-2xl bg-black/30 overflow-hidden flex items-center justify-center shadow-[0_0_0_9999px_rgba(17,24,39,0.8)]">
+        <!-- Đường tia laser -->
+        <div class="w-full h-1 bg-nude absolute animate-scan shadow-[0_0_15px_#e6ccbe]"></div>
+      </div>
+    </div>
+    
+    <!-- Hướng dẫn & Nút giả lập -->
+    <div class="p-8 text-center text-white z-10 pb-12">
+      <p class="text-sm opacity-80 mb-6">Đưa mã QR trên mác váy vào khung hình vuông</p>
+      <button onclick="simulateScanSuccess()" class="px-6 py-4 bg-nude text-dark font-bold text-lg rounded-2xl active:scale-95 shadow-lg w-full">
+        ✨ Giả lập quét thành công
+      </button>
+    </div>
+  </main>
+
+  <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG -->
+  <nav class="fixed bottom-0 w-full bg-white border-t border-nude/30 flex justify-around p-3 pb-8 shadow-[0_-4px_20px_rgba(0,0,0,0.02)] z-40">
+    <button id="nav-dashboard" onclick="switchTab('dashboard')" class="flex flex-col items-center text-dark w-20">
+      <span class="text-2xl mb-1">🏠</span>
+      <span class="text-[11px] font-bold">Tổng quan</span>
+    </button>
+    <button id="nav-inventory" onclick="switchTab('inventory')" class="flex flex-col items-center text-gray-400 w-20 transition-colors">
+      <span class="text-2xl mb-1">👗</span>
+      <span class="text-[11px] font-bold">Kho đồ</span>
+    </button>
+    <button class="flex flex-col items-center text-gray-400 w-20 opacity-50">
+      <span class="text-2xl mb-1">💄</span>
+      <span class="text-[11px] font-bold">Lịch thợ</span>
+    </button>
+  </nav>
+
+  <!-- Script xử lý Logic giao diện -->
+  <script>
+    function switchTab(tabName) {
+      document.getElementById('view-dashboard').classList.add('hidden');
+      document.getElementById('view-inventory').classList.add('hidden');
+      
+      document.getElementById('view-' + tabName).classList.remove('hidden');
+      
+      document.getElementById('nav-dashboard').classList.replace('text-dark', 'text-gray-400');
+      document.getElementById('nav-inventory').classList.replace('text-dark', 'text-gray-400');
+      document.getElementById('nav-' + tabName).classList.replace('text-gray-400', 'text-dark');
+      
+      if(tabName === 'dashboard') document.getElementById('header-desc').innerText = 'Hệ thống Quản lý & Điều phối';
+      if(tabName === 'inventory') document.getElementById('header-desc').innerText = 'Quản lý Váy cưới & Vest';
+    }
+
+    // Mở màn hình quét QR (ẩn mọi thứ khác đi)
+    function openScanner() {
+      document.getElementById('view-scan').classList.remove('hidden');
+      document.getElementById('view-scan').classList.add('flex');
+    }
+
+    // Đóng màn hình quét QR
+    function closeScanner() {
+      document.getElementById('view-scan').classList.add('hidden');
+      document.getElementById('view-scan').classList.remove('flex');
+    }
+
+    // Giả lập quét thành công
+    function simulateScanSuccess() {
+      alert('Ting! Đã nhận diện mã váy: VC001 (Váy Cưới Đuôi Cá)');
+      closeScanner();
+      switchTab('inventory'); // Chuyển thẳng sang trang Kho đồ để xem thông tin váy vừa quét
+    }
+  </script>
 </body>
 </html>
