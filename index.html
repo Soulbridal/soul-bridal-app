@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Soul Bridal</title>
+  
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#e6ccbe" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Soul Bridal">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: { colors: { cream: '#fdfbf7', nude: '#e6ccbe', dark: '#333333' } }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream text-dark antialiased min-h-screen">
+  <header class="p-6 bg-white shadow-sm border-b border-nude/30 rounded-b-3xl">
+    <h1 class="text-3xl font-bold text-nude">Soul Bridal</h1>
+    <p class="text-sm text-gray-500 mt-1">Hệ thống Quản lý & Điều phối Mạng lưới</p>
+  </header>
+
+  <main class="p-6">
+    <div class="grid grid-cols-2 gap-4 mb-6">
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-nude/20">
+        <p class="text-sm text-gray-500">Đang thuê</p>
+        <p class="text-3xl font-bold text-dark mt-1">12</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-nude/20">
+        <p class="text-sm text-gray-500">Đơn hôm nay</p>
+        <p class="text-3xl font-bold text-nude mt-1">5</p>
+      </div>
+    </div>
+
+    <div class="bg-nude/20 p-5 rounded-2xl border border-nude/50 mb-6">
+      <h2 class="font-bold text-lg mb-2">Quản lý nội bộ</h2>
+      <p class="text-sm text-gray-700">Dùng thanh điều hướng bên dưới để truy cập nhanh các chức năng nghiệp vụ của hệ thống.</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <button class="p-5 bg-white rounded-2xl shadow-sm active:scale-95 transition-transform flex flex-col items-center justify-center gap-2">
+        <span class="text-2xl">📷</span>
+        <span class="font-semibold text-sm">Quét QR Váy</span>
+      </button>
+      <button class="p-5 bg-white rounded-2xl shadow-sm active:scale-95 transition-transform flex flex-col items-center justify-center gap-2">
+        <span class="text-2xl">📅</span>
+        <span class="font-semibold text-sm">Xếp lịch Makeup</span>
+      </button>
+    </div>
+  </main>
+</body>
+</html>
